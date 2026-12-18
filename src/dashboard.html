@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MaxWatch · Релизы MAX</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6fb;color:#152541;font:15px/1.5 "Segoe UI",system-ui,sans-serif}
+main,header>div{max-width:1120px;padding:0 28px;margin:auto}header{background:white;border-bottom:1px solid #e1e6ef}header>div,.row,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header>div{height:74px}strong.logo{font-size:21px;letter-spacing:-.7px}small,.muted,time{color:#63728b;font-size:13px}.space{flex:1}
+h1,h2,p{margin:0}h1{font-size:30px;letter-spacing:-1px}h2{font-size:19px;letter-spacing:-.4px}main>.row:first-child{margin:36px 0 20px}
+button,a{cursor:pointer;transition:background .15s,transform .15s;font:inherit;font-weight:600;font-size:14px;color:#2454ca}button{background:white;border:1px solid #dce2ed;color:#243757;border-radius:10px;padding:10px 16px;display:inline-flex;align-items:center;gap:8px}button:hover{background:#edf3ff}button:active{transform:translateY(1px)}button:disabled{opacity:.55;cursor:progress}button.primary{color:#fff;background:#2459df;border-color:#2459df}button.primary:hover{background:#1844b0}
+section{background:white;border:1px solid #e0e6f0;border-radius:20px;box-shadow:0 3px 7px #21324e04;overflow:hidden}article{padding:24px}
+.hero{background:linear-gradient(112deg,#0d224d,#14387b 66%,#1159b7);color:white;position:relative;padding:30px 32px;border:0}
+.hero>*{position:relative}.hero .orbit{position:absolute;width:380px;right:-12px;top:-25px;opacity:.85}
+.hero .tag{background:#ffffff1a;color:#e3efff;border:1px solid #ffffff24}.hero .muted{color:#bbd1ff}
+#version{font-size:56px;font-weight:650;letter-spacing:-2px;line-height:1.4;font-variant-numeric:tabular-nums}
+.tag{display:inline-flex;gap:7px;align-items:center;font-size:12px;font-weight:600;padding:4px 10px;border-radius:99px;background:#e8f7f0;color:#137457}
+#state:before,.dot:before{content:"";height:7px;width:7px;background:#49d4a0;border-radius:50%}#state[data-ok="false"]:before{background:#ffbf65}
+nav{padding:16px 0 22px}#msg{font-size:13px;overflow-wrap:anywhere}#msg.bad{color:#b03137}
+.grid{display:grid;grid-template-columns:1.22fr 1fr;gap:20px}article.row{justify-content:space-between;padding-bottom:18px}
+table{width:100%;border-collapse:collapse;text-align:left}th,td{font-variant-numeric:tabular-nums;border-top:1px solid #edf0f7;padding:15px 20px}th{font-size:12px;font-weight:600;color:#687896;background:#f9fafe}
+td:first-child{font-weight:600}select{font:inherit;font-size:13px;max-width:100%;padding:7px;color:inherit;background:white;border:1px solid #dbe2ef;border-radius:8px}
+#changes{padding:0 24px 24px}.metric{display:grid;grid-template-columns:1fr 48px 48px 48px;gap:4px;padding:10px 0;border-bottom:1px solid #edf0f7}.metric span:not(:first-child){text-align:right;font-variant-numeric:tabular-nums;font-weight:600}.metric span:nth-child(2){color:#118061}.metric span:nth-child(3){color:#bc4451}
+a{display:inline-block;text-decoration:none;margin-top:18px}a:hover{text-decoration:underline}footer{margin:25px 0 32px;display:flex;gap:15px;justify-content:space-between;flex-wrap:wrap}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.hero .orbit{right:-135px;opacity:.35}main,header>div{padding:0 16px}th,td{padding:12px;font-size:13px}.hero{padding:24px}#version{font-size:44px}}
+@media(max-width:520px){header small,.hero .orbit{display:none}header>div{height:60px}h1{font-size:23px}#refresh{font-size:12px;padding:8px}button{flex:auto;justify-content:center}nav button{font-size:13px}th,td{padding:10px 7px;font-size:12px}}
+</style></head>
+<body><header><div>
+<svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#215be6"/><path d="M6 22h5l4-11 5 15 4-11 2 5h4" stroke="white" fill="none" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<strong class="logo">MaxWatch</strong><small>1.0.0</small><span class="space"></span><span class="tag dot">Локально</span></div></header>
+<main><div class="row"><h1>Релизы MAX</h1><span class="space"></span><button id="refresh"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 5v6h-6M21 11a9 9 0 1 0-2 7"/></svg> Проверить</button></div>
+<section class="hero">
+<svg class="orbit" viewBox="0 0 380 280" fill="none" aria-hidden="true"><g stroke="#7abaff" opacity=".36"><circle cx="185" cy="140" r="52"/><circle cx="185" cy="140" r="86"/><circle cx="185" cy="140" r="120"/><circle cx="185" cy="140" r="154"/><path d="M0 140h380M185 0v280"/></g><path d="M185 140L272 8A158 158 0 0 1 343 140Z" fill="#54e9ff" opacity=".13"/><path d="M185 140L272 8" stroke="#90e5ff" stroke-width="2"/><g fill="#78f8eb"><circle cx="185" cy="140" r="6"/><circle cx="245" cy="78" r="5"/><circle cx="79" cy="196" r="4"/></g><circle cx="245" cy="78" r="13" stroke="#78f8eb" opacity=".5"/></svg>
+<div class="row"><b>MAX для Android</b><span id="state" class="tag">Проверяем…</span></div><div id="version">—</div>
+<p id="info"></p><div id="local" class="muted"></div></section>
+<nav><button class="primary" data-op="sync">Скачать обновление</button><button data-op="analyze">Сравнить версии</button><button data-op="features">Найти функции</button><span class="space"></span><span id="msg" role="status"></span></nav>
+<div class="grid"><section><article class="row"><h2>Архив сборок</h2><small id="count"></small></article>
+<table><thead><tr><th>Версия</th><th>Сборка</th><th>Размер</th><th>Подпись</th></tr></thead><tbody id="rows"></tbody></table></section>
+<section><article class="row"><h2>Изменения</h2><select aria-label="Сравнение" id="pairs"></select></article><div id="changes"></div></section></div>
+<footer class="muted"><span>MaxRust Labs · Official Android CDN</span><span id="tg"></span></footer></main>
+<script>
+const $=id=>document.getElementById(id),put=(id,text)=>$(id).textContent=text;
+const size=n=>n?(n/1048576).toFixed(2)+' МиБ':'—';
+function add(p,tag,s){let e=document.createElement(tag);e.textContent=s;p.append(e);return e}
+async function api(name,post=false){
+const r=await fetch('/api/'+name,post?{method:'POST',headers:{'X-Max-Watch':'1'}}:{});let v=await r.json();if(!r.ok||v.errors.length)throw Error(v.errors.join(' '));return v}
+function render(v){
+const box=$('changes');box.replaceChildren();if(!v){add(box,'p','Запустите сравнение двух сборок.').className='muted';return}
+for(let [k,label] of Object.entries({feature_flags:'Флаги',opcodes:'Опкоды',classes:'Классы',native_libraries:'Библиотеки',permissions:'Разрешения'})){
+let r=add(box,'div','');r.className='metric';add(r,'span',label);
+for(let [i,key] of ['added','removed','changed'].entries()){let x=v.summary[k]?.[key];add(r,'span',x==null?'—':['+','−','~'][i]+x)}}
+const a=add(box,'a','Открыть отчёт ↗');a.target='_blank';a.rel='noopener';a.href='/report/'+encodeURIComponent(v.artifacts.report.split(/[\\/]/).pop());
+if(v.status==='partial')add(box,'p','Сравнение неполное, проверьте предупреждения.')}
+async function archive(){
+const h=await api('history');put('tg',h.telegram?'Telegram · настроен':'Telegram · нет настроек');
+$('pairs').replaceChildren();h.reports.forEach((v,i)=>{const c=v.comparison;add($('pairs'),'option',c.old.version_name+' → '+c.new.version_name).value=i});$('pairs').hidden=!h.reports.length;$('pairs').onchange=()=>render(h.reports[$('pairs').value]);render(h.reports[0]);
+const inv=await api('inventory');$('rows').replaceChildren();put('count',inv.apks.length+' APK');for(let v of inv.apks){const r=add($('rows'),'tr','');for(let s of [v.version_name,v.version_code,size(v.size_bytes),v.verified?'✓ Верна':'Ошибка'])add(r,'td',s)}
+if(!inv.apks.length)add(add($('rows'),'tr',''),'td','Архив пуст').colSpan=4}
+async function run(op){
+const controls=document.querySelectorAll('button');controls.forEach(b=>b.disabled=true);$('msg').className='';put('msg',op?'Выполняется…':'Обновление…');
+try{
+const result=op?await api(op,true):null;
+await archive();
+const v=await api('status');const x=v.remote||v.local;
+put('version',x?.name||'—');put('state',({current:'Актуально',update:'Вышло обновление',empty:'Архив пуст',changed:'Сборка изменилась',rollback:'Откат',offline:'Без сети'})[v.state]);$('state').dataset.ok=v.state==='current';
+put('info',['Сборка '+(x?.code||'—'),size(v.meta?.size_bytes),v.meta?.last_modified?new Date(v.meta.last_modified).toLocaleDateString('ru-RU'):''].join('   ·   '));put('local','В архиве   '+(v.local?.name||'—'));
+put('msg',result?.warnings?.join(' ')||(result?.downloaded?'APK сохранён':op==='sync'?'Архив актуален':'Проверено '+new Date().toLocaleTimeString('ru-RU')));
+}catch(e){put('msg',e.message);$('msg').className='bad';put('state','Ошибка проверки');$('state').dataset.ok=false}
+finally{controls.forEach(b=>b.disabled=false)}}
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>run(b.dataset.op));run();
+</script></body></html>

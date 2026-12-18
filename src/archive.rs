@@ -8,13 +8,13 @@ use std::{
     path::{Path, PathBuf},
 };
 
-#[derive(Serialize, Debug)]
+#[derive(Serialize, Debug, Clone)]
 pub struct Local {
     pub version: Version,
     pub path: PathBuf,
 }
 
-pub fn list(dir: &Path) -> Result<Vec<Local>> {
+pub fn list(dir: &Path, cache: Option<&Path>) -> Result<Vec<Local>> {
     let mut files = Vec::new();
     if !dir.try_exists()? {
         return Ok(files);
@@ -25,7 +25,27 @@ pub fn list(dir: &Path) -> Result<Vec<Local>> {
             .extension()
             .is_some_and(|s| s.eq_ignore_ascii_case("apk"))
         {
-            match apk::inspect(&path) {
+            let cached = cache.and_then(|folder| {
+                let p = folder.join("cache").join(format!(
+                    "{}.json",
+                    crate::work::digest(&path.to_string_lossy())
+                ));
+                let v = crate::work::read(&p)?;
+                if v["stamp"] != format!("v2-{}", crate::work::stamp(&path))
+                    || v["verified"] != true
+                {
+                    return None;
+                }
+                let name = v["version_name"].as_str()?;
+                if !apk::valid_name(name) {
+                    return None;
+                }
+                Some(Version {
+                    name: name.to_string(),
+                    code: v["version_code"].as_u64()?,
+                })
+            });
+            match cached.map_or_else(|| apk::inspect(&path), Ok) {
                 Ok(version) => files.push(Local { version, path }),
                 Err(e) => eprintln!("Skipping {}: {e}", path.display()),
             }
@@ -66,24 +86,17 @@ pub fn record(db: &Connection, v: &Version, path: &Path, sha: &str) -> Result<()
     Ok(())
 }
 
-pub fn history(db: &Connection) -> Result<()> {
+pub fn history(db: &Connection) -> Result<serde_json::Value> {
+    let mut values = vec![];
     let mut stmt = db.prepare(
         "SELECT name,code,sha256,first_seen,path FROM releases ORDER BY code DESC,first_seen DESC",
     )?;
     let mut rows = stmt.query([])?;
     while let Some(row) = rows.next()? {
-        println!(
-            "{} ({})  {}  {} UTC  {}",
-            row.get::<_, String>(0)?,
-            row.get::<_, u64>(1)?,
-            row.get::<_, String>(2)?,
-            row.get::<_, String>(3)?,
-            row.get::<_, String>(4)?
-        );
+        values.push(serde_json::json!({"version_name":row.get::<_,String>(0)?,"version_code":row.get::<_,u64>(1)?,"sha256":row.get::<_,String>(2)?,"first_seen":row.get::<_,String>(3)?,"path":row.get::<_,String>(4)?}));
     }
-    Ok(())
+    Ok(serde_json::json!(values))
 }
-
 #[test]
 fn same_version_different_content_is_preserved() -> Result<()> {
     let tmp = tempfile::tempdir()?;

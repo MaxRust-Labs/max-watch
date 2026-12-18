@@ -4,3 +4,9 @@
 /*.log
 *.apk
 *.part
+
+/.idea/
+/max-watch.toml
+/.max-watch/
+/trial.json
+.env

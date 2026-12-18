@@ -7,7 +7,7 @@ use std::{
 };
 use zip::{write::SimpleFileOptions, ZipWriter};
 
-const CERT: &str = "1684414033eb263e2c615f8b7df5ed8793850a07656304997fbf07e9e21e1e93";
+pub const CERT: &str = "1684414033eb263e2c615f8b7df5ed8793850a07656304997fbf07e9e21e1e93";
 const MANIFEST: &str = "AndroidManifest.xml";
 
 #[derive(Debug, Serialize, Clone, PartialEq, Eq)]
@@ -41,6 +41,15 @@ pub fn sdk() -> Result<PathBuf> {
         .context("Android SDK Build Tools missing")
 }
 
+pub fn valid_name(name: &str) -> bool {
+    !name.is_empty()
+        && name.len() < 80
+        && name
+            .bytes()
+            .all(|b| b.is_ascii_alphanumeric() || b".-_".contains(&b))
+        && name != "."
+        && name != ".."
+}
 fn parse(line: &str) -> Result<Version> {
     let field = |key: &str| {
         line.split_once(key)
@@ -50,21 +59,14 @@ fn parse(line: &str) -> Result<Version> {
     };
     ensure!(field("name='")? == "ru.oneme.app", "Unexpected package");
     let name = field("versionName='")?;
-    ensure!(
-        !name.is_empty()
-            && name.len() < 80
-            && name
-                .bytes()
-                .all(|b| b.is_ascii_alphanumeric() || b".-_".contains(&b)),
-        "Invalid version name"
-    );
+    ensure!(valid_name(name), "Invalid version name");
     Ok(Version {
         name: name.to_string(),
         code: field("versionCode='")?.parse()?,
     })
 }
 
-pub fn inspect(path: &Path) -> Result<Version> {
+pub fn badging(path: &Path) -> Result<String> {
     let out = Command::new(sdk()?.join("aapt2"))
         .args(["dump", "badging"])
         .arg(path)
@@ -74,7 +76,10 @@ pub fn inspect(path: &Path) -> Result<Version> {
         "aapt2 failed: {}",
         String::from_utf8_lossy(&out.stderr)
     );
-    let text = String::from_utf8_lossy(&out.stdout);
+    Ok(String::from_utf8_lossy(&out.stdout).into_owned())
+}
+pub fn inspect(path: &Path) -> Result<Version> {
+    let text = badging(path)?;
     parse(
         text.lines()
             .find(|l| l.starts_with("package:"))

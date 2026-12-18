@@ -1,0 +1,20 @@
+# Relative to this file when set
+# root = "../.."
+[monitor]
+interval_minutes = 15
+auto_download = true
+auto_analyze = false
+features = false
+
+[decompiler]
+threads = 8
+deobfuscate = false
+
+[analysis]
+cache = true
+max_modified_classes = 80
+max_defpackage_signals = 50
+
+[output]
+language = "ru"
+color = "auto"
